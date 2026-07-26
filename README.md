@@ -1,70 +1,73 @@
 # Wish Studio
 
-Wish Studio - локальный редактор поздравительных сайтов. В нем можно собрать многостраничное поздравление, настроить фон, эффекты, музыку, фотографии, интерактивные страницы и экспортировать готовый сайт в один HTML-файл.
+Wish Studio is a local editor for creating small congratulation websites. You can build a multi-page greeting, customize its background and effects, add photos, music, interactive pages, and export the result as a single HTML file.
 
-## Возможности
+## Features
 
-- Редактирование проекта прямо в браузере.
-- Страницы разных типов: приветствие, письмо, воспоминания, музыка, список песен, интерактивный выбор и кастомная страница.
-- Предпросмотр в формате телефона и ПК.
-- Настройка темы, акцентного цвета, фонового изображения и анимированных частиц.
-- Сохранение состояния в `localStorage` браузера.
-- Экспорт готового поздравления в `congratulation-site.html`.
-- Опциональная защита экспортированного сайта паролем с шифрованием содержимого.
+- Browser-based project editing.
+- Multiple page types: welcome, letter, memories, music, song list, interactive choice, and custom page.
+- Phone and desktop preview modes.
+- Theme, accent color, background image, and animated particle settings.
+- Automatic project saving in the browser's `localStorage`.
+- Export to `congratulation-site.html`.
+- Optional password protection for exported sites with encrypted content.
 
-## Запуск
+## Requirements
 
-Нужен Python 3.
+- Python 3
+- A modern browser
+
+## Run
 
 ### Windows
 
-Запустите:
+Run:
 
 ```bat
 run.bat
 ```
 
-Скрипт откроет редактор по адресу:
+The script starts the local server and opens:
 
 ```text
 http://localhost:5173
 ```
 
-### Вручную
+### Manual Start
 
 ```bash
 python server.py
 ```
 
-После запуска откройте в браузере:
+Then open:
 
 ```text
 http://localhost:5173
 ```
 
-## Как пользоваться
+## Usage
 
-1. Настройте название проекта, иконку, пароль и общий стиль в левой панели.
-2. Добавляйте, удаляйте и переставляйте страницы.
-3. Заполняйте содержимое выбранной страницы в редакторе.
-4. Проверяйте результат в предпросмотре.
-5. Нажмите `Экспортировать сайт`, чтобы скачать готовый HTML-файл.
+1. Set the project title, favicon, password, and visual style in the sidebar.
+2. Add, remove, and reorder pages.
+3. Edit the content of the selected page.
+4. Check the result in the phone or desktop preview.
+5. Click `Export Site` to download the finished HTML file.
 
-Кнопка `Стоп` останавливает локальный сервер. При закрытии страницы редактор также пытается остановить сервер автоматически.
+The `Stop` button shuts down the local server. The editor also tries to stop the server automatically when the page is closed.
 
-## Структура проекта
+## Project Structure
 
 ```text
 .
-├── app.js       # логика редактора, предпросмотра и экспорта
-├── index.html   # разметка редактора
-├── styles.css   # стили интерфейса редактора
-├── server.py    # простой локальный HTTP-сервер
-└── run.bat      # запуск сервера на Windows
++-- app.js       # editor, preview, and export logic
++-- index.html   # editor markup
++-- styles.css   # editor interface styles
++-- server.py    # simple local HTTP server
++-- run.bat      # Windows launcher
 ```
 
-## Примечания
+## Notes
 
-- Проект не требует сборки и внешних зависимостей.
-- Данные редактора хранятся локально в браузере.
-- Экспортированный файл можно отправить другому человеку как обычный HTML-файл.
+- The project does not require a build step or external dependencies.
+- Editor data is stored locally in the browser.
+- The exported file can be shared as a standalone HTML page.
