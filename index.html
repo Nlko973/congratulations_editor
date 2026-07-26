@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wish Studio - редактор поздравительных сайтов</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/18749/18749699.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">♡</div>
+          <div>
+            <h1>Wish Studio</h1>
+            <p>Редактор милых сайтов-поздравлений</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Проект</h2>
+          <label>Название <input id="projectTitle" type="text" /></label>
+          <label>Иконка сайта <input id="faviconUrl" type="url" placeholder="https://..." /></label>
+          <label>Пароль просмотра <input id="sitePassword" type="text" placeholder="Можно оставить пустым" /></label>
+          <label class="toggle-row"><input id="requirePassword" type="checkbox" /><span>Закрыть сайт паролем</span></label>
+          <button id="exportSite" class="primary full">Экспортировать сайт</button>
+          <p class="hint">При экспорте с паролем содержимое шифруется и открывается только после ввода пароля.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Фон</h2>
+          <label>
+            Стиль
+            <select id="themeSelect">
+              <option value="blue">Нежно-голубой</option>
+              <option value="pink">Клубничный</option>
+              <option value="mint">Мятный</option>
+              <option value="night">Звездная ночь</option>
+            </select>
+          </label>
+          <label>Акцент <input id="accentColor" type="color" /></label>
+          <label>Изображение фона <input id="backgroundImage" type="url" placeholder="https://..." /></label>
+        </div>
+
+        <div class="panel">
+          <h2>Эффекты</h2>
+          <label>
+            Частицы
+            <select id="particleShape">
+              <option value="heart">Сердца</option>
+              <option value="star">Звезды</option>
+              <option value="spark">Искры</option>
+              <option value="sticker">Стикеры</option>
+            </select>
+          </label>
+          <label>Картинка-стикер <input id="particleImage" type="url" placeholder="https://..." /></label>
+          <label>
+            Режим появления
+            <select id="spawnMode">
+              <option value="rain">Дождик сверху</option>
+              <option value="random">Случайные места</option>
+              <option value="float">Плавание снизу</option>
+            </select>
+          </label>
+          <label>Прозрачность <input id="particleOpacity" type="range" min="10" max="100" /></label>
+          <label>Размер <input id="particleSize" type="range" min="16" max="72" /></label>
+          <label>Исчезновение, сек <input id="particleLife" type="range" min="3" max="14" /></label>
+          <label>Количество <input id="particleCount" type="range" min="8" max="50" /></label>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div><strong id="currentPageName"></strong><span id="pageCounter"></span></div>
+          <div class="top-actions">
+            <div class="segmented" aria-label="Режим просмотра">
+              <button id="editMode" class="active" type="button">Редактор</button>
+              <button id="viewMode" type="button">Просмотр</button>
+            </div>
+            <div class="segmented" aria-label="Размер предпросмотра">
+              <button id="phonePreview" class="active" type="button">Телефон</button>
+              <button id="desktopPreview" type="button">ПК</button>
+            </div>
+            <label class="preview-edit-toggle"><input id="allowPreviewEdit" type="checkbox" /> Править в просмотре</label>
+            <button id="customFullscreen" title="Полноэкранный редактор">Во весь экран</button>
+            <button id="stopServer" title="Остановить localhost">Стоп</button>
+            <button id="moveUp" title="Выше">↑</button>
+            <button id="moveDown" title="Ниже">↓</button>
+            <button id="deletePage" title="Удалить">×</button>
+          </div>
+        </section>
+
+        <section id="contentGrid" class="content-grid">
+          <div class="panel pages-panel">
+            <div class="panel-title"><h2>Страницы</h2><button id="addPage" class="small">Добавить</button></div>
+            <div id="pagesList" class="pages-list"></div>
+          </div>
+
+          <div class="panel editor-panel">
+            <div class="panel-title">
+              <h2>Содержимое</h2>
+              <select id="pageType">
+                <option value="welcome">Приветствие</option>
+                <option value="letter">Поздравление</option>
+                <option value="memories">Воспоминания</option>
+                <option value="music">Музыка</option>
+                <option value="choice">Интерактив</option>
+                <option value="custom">Кастомная</option>
+              </select>
+            </div>
+            <div id="pageEditor" class="page-editor"></div>
+          </div>
+
+          <div class="preview-wrap">
+            <div id="previewDevice" class="device phone"><iframe id="previewFrame" title="Предпросмотр"></iframe></div>
+            <div id="previewInspector" class="panel preview-inspector"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
