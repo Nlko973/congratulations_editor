@@ -1,5 +1,7 @@
 # Wish Studio
 
+[Русский README](README.ru.md)
+
 Wish Studio is a local editor for creating small congratulation websites. You can build a multi-page greeting, customize its background and effects, add photos, music, interactive pages, and export the result as a single HTML file.
 
 ## Features
